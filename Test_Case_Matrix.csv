@@ -1,0 +1,13 @@
+Case,Fixture,Option_or_setup,Expected_HTTP,Expected_new_notifications,Actual_HTTP,Actual_notification_delta,Timestamp,Evidence,Result
+01,paid.json,,200,1,200,1,2026-12-07T14:07:00.859790+00:00,testing_logs.txt / TEST_RESULTS.json case 01,PASS
+02,paid.json,,200,0,200,0,2026-12-07T14:07:01.441547+00:00,testing_logs.txt / TEST_RESULTS.json case 02,PASS
+03,paid.json,--bad-signature,401,0,401,0,2026-12-07T14:07:01.859213+00:00,testing_logs.txt / TEST_RESULTS.json case 03,PASS
+04,paid.json,--offset -301,401,0,401,0,2026-12-07T14:07:02.270250+00:00,testing_logs.txt / TEST_RESULTS.json case 04,PASS
+05,paid.json,--unsigned,401,0,401,0,2026-12-07T14:07:02.672855+00:00,testing_logs.txt / TEST_RESULTS.json case 05,PASS
+06,malformed.json,,400,0,400,0,2026-12-07T14:07:03.085047+00:00,testing_logs.txt / TEST_RESULTS.json case 06,PASS
+07,other.json,,200,0,200,0,2026-12-07T14:07:03.456609+00:00,testing_logs.txt / TEST_RESULTS.json case 07,PASS
+08,unpaid.json,,422,0,422,0,2026-12-07T14:07:03.773600+00:00,testing_logs.txt / TEST_RESULTS.json case 08,PASS
+09,mismatch.json,,422,0,422,0,2026-12-07T14:07:04.305651+00:00,testing_logs.txt / TEST_RESULTS.json case 09,PASS
+10,missing.json,,422,0,422,0,2026-12-07T14:07:04.633772+00:00,testing_logs.txt / TEST_RESULTS.json case 10,PASS
+11,paid_retry.json,receiver fail then retry normal,502 then 200,0 then 1,502 then 200,0 then 1,2026-12-07T14:07:05.402325+00:00; 2026-12-07T14:07:06.390397+00:00,testing_logs.txt / TEST_RESULTS.json case 11,PASS
+12,paid_retry.json,reset state; receiver slow then retry normal,504 then 200,0 then 1,504 then 200,0 then 1,2026-12-07T14:07:07.786083+00:00; 2026-12-07T14:07:14.803043+00:00,testing_logs.txt / TEST_RESULTS.json case 12,PASS

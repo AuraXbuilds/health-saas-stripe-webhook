@@ -1,0 +1,15 @@
+{
+  "id": "evt_health_missing",
+  "type": "checkout.session.completed",
+  "data": {
+    "object": {
+      "id": "cs_health_001",
+      "amount_total": 129900,
+      "currency": "inr",
+      "payment_status": "paid",
+      "metadata": {
+        "plan": "standard"
+      }
+    }
+  }
+}

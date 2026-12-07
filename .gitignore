@@ -1,0 +1,4 @@
+.env
+notifications.jsonl
+__pycache__/
+*.sqlite

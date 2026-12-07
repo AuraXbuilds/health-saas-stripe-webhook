@@ -1,0 +1,360 @@
+{
+  "executed_at_utc": "2026-12-07T14:07:15.314409+00:00",
+  "python": "3.15.1 (tags/v3.15.1:c37e74c, Oct 21 2026, 06:24:08) [MSC v.1951 64 bit (AMD64)]",
+  "local_only": true,
+  "all_passed": true,
+  "requests": [
+    {
+      "case": "01",
+      "fixture": "paid.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:00.859790+00:00",
+      "finished_utc": "2026-12-07T14:07:01.440910+00:00",
+      "sender_epoch": 1796652421,
+      "http": 200,
+      "response": {
+        "delivered": true
+      },
+      "elapsed_seconds": 0.581,
+      "before": 0,
+      "after": 1,
+      "notification_delta": 1,
+      "notifications": [
+        {
+          "session_id": "cs_health_001",
+          "customer_email": "member001@example.invalid",
+          "amount_total": 129900,
+          "currency": "inr"
+        }
+      ],
+      "expected_http": 200,
+      "expected_delta": 1,
+      "pass": true
+    },
+    {
+      "case": "02",
+      "fixture": "paid.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:01.441547+00:00",
+      "finished_utc": "2026-12-07T14:07:01.858372+00:00",
+      "sender_epoch": 1796652421,
+      "http": 200,
+      "response": {
+        "duplicate": true
+      },
+      "elapsed_seconds": 0.416,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 200,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "03",
+      "fixture": "paid.json",
+      "mode": "normal",
+      "options": [
+        "--bad-signature"
+      ],
+      "started_utc": "2026-12-07T14:07:01.859213+00:00",
+      "finished_utc": "2026-12-07T14:07:02.269867+00:00",
+      "sender_epoch": 1796652422,
+      "http": 401,
+      "response": {
+        "error": "invalid signature or timestamp"
+      },
+      "elapsed_seconds": 0.41,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 401,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "04",
+      "fixture": "paid.json",
+      "mode": "normal",
+      "options": [
+        "--offset",
+        "-301"
+      ],
+      "started_utc": "2026-12-07T14:07:02.270250+00:00",
+      "finished_utc": "2026-12-07T14:07:02.671664+00:00",
+      "sender_epoch": 1796652121,
+      "http": 401,
+      "response": {
+        "error": "invalid signature or timestamp"
+      },
+      "elapsed_seconds": 0.401,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 401,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "05",
+      "fixture": "paid.json",
+      "mode": "normal",
+      "options": [
+        "--unsigned"
+      ],
+      "started_utc": "2026-12-07T14:07:02.672855+00:00",
+      "finished_utc": "2026-12-07T14:07:03.084147+00:00",
+      "sender_epoch": 1796652422,
+      "http": 401,
+      "response": {
+        "error": "invalid signature or timestamp"
+      },
+      "elapsed_seconds": 0.41,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 401,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "06",
+      "fixture": "malformed.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:03.085047+00:00",
+      "finished_utc": "2026-12-07T14:07:03.455834+00:00",
+      "sender_epoch": 1796652423,
+      "http": 400,
+      "response": {
+        "error": "malformed JSON"
+      },
+      "elapsed_seconds": 0.37,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 400,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "07",
+      "fixture": "other.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:03.456609+00:00",
+      "finished_utc": "2026-12-07T14:07:03.772929+00:00",
+      "sender_epoch": 1796652423,
+      "http": 200,
+      "response": {
+        "ignored": true
+      },
+      "elapsed_seconds": 0.316,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 200,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "08",
+      "fixture": "unpaid.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:03.773600+00:00",
+      "finished_utc": "2026-12-07T14:07:04.304807+00:00",
+      "sender_epoch": 1796652424,
+      "http": 422,
+      "response": {
+        "error": "invalid payment or transaction"
+      },
+      "elapsed_seconds": 0.529,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 422,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "09",
+      "fixture": "mismatch.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:04.305651+00:00",
+      "finished_utc": "2026-12-07T14:07:04.633158+00:00",
+      "sender_epoch": 1796652424,
+      "http": 422,
+      "response": {
+        "error": "invalid payment or transaction"
+      },
+      "elapsed_seconds": 0.327,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 422,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "10",
+      "fixture": "missing.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:04.633772+00:00",
+      "finished_utc": "2026-12-07T14:07:04.956148+00:00",
+      "sender_epoch": 1796652424,
+      "http": 422,
+      "response": {
+        "error": "invalid payment or transaction"
+      },
+      "elapsed_seconds": 0.322,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 422,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "11a",
+      "fixture": "paid_retry.json",
+      "mode": "fail",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:05.402325+00:00",
+      "finished_utc": "2026-12-07T14:07:05.952454+00:00",
+      "sender_epoch": 1796652425,
+      "http": 502,
+      "response": {
+        "error": "receiver failure"
+      },
+      "elapsed_seconds": 0.549,
+      "before": 1,
+      "after": 1,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 502,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "11b",
+      "fixture": "paid_retry.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:06.390397+00:00",
+      "finished_utc": "2026-12-07T14:07:06.891434+00:00",
+      "sender_epoch": 1796652426,
+      "http": 200,
+      "response": {
+        "delivered": true
+      },
+      "elapsed_seconds": 0.5,
+      "before": 1,
+      "after": 2,
+      "notification_delta": 1,
+      "notifications": [
+        {
+          "session_id": "cs_health_002",
+          "customer_email": "member002@example.invalid",
+          "amount_total": 249900,
+          "currency": "inr"
+        }
+      ],
+      "expected_http": 200,
+      "expected_delta": 1,
+      "pass": true
+    },
+    {
+      "case": "12a",
+      "fixture": "paid_retry.json",
+      "mode": "slow",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:07.786083+00:00",
+      "finished_utc": "2026-12-07T14:07:10.161471+00:00",
+      "sender_epoch": 1796652427,
+      "http": 504,
+      "response": {
+        "error": "receiver timeout"
+      },
+      "elapsed_seconds": 2.375,
+      "before": 0,
+      "after": 0,
+      "notification_delta": 0,
+      "notifications": [],
+      "expected_http": 504,
+      "expected_delta": 0,
+      "pass": true
+    },
+    {
+      "case": "12b",
+      "fixture": "paid_retry.json",
+      "mode": "normal",
+      "options": [],
+      "started_utc": "2026-12-07T14:07:14.803043+00:00",
+      "finished_utc": "2026-12-07T14:07:15.291129+00:00",
+      "sender_epoch": 1796652434,
+      "http": 200,
+      "response": {
+        "delivered": true
+      },
+      "elapsed_seconds": 0.488,
+      "before": 0,
+      "after": 1,
+      "notification_delta": 1,
+      "notifications": [
+        {
+          "session_id": "cs_health_002",
+          "customer_email": "member002@example.invalid",
+          "amount_total": 249900,
+          "currency": "inr"
+        }
+      ],
+      "expected_http": 200,
+      "expected_delta": 1,
+      "pass": true
+    }
+  ],
+  "notification_segments": [
+    {
+      "segment": "01-11",
+      "notifications": [
+        {
+          "session_id": "cs_health_001",
+          "customer_email": "member001@example.invalid",
+          "amount_total": 129900,
+          "currency": "inr"
+        },
+        {
+          "session_id": "cs_health_002",
+          "customer_email": "member002@example.invalid",
+          "amount_total": 249900,
+          "currency": "inr"
+        }
+      ]
+    },
+    {
+      "segment": "12 reset state",
+      "notifications": [
+        {
+          "session_id": "cs_health_002",
+          "customer_email": "member002@example.invalid",
+          "amount_total": 249900,
+          "currency": "inr"
+        }
+      ]
+    }
+  ]
+}

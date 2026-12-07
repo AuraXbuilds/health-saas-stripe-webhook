@@ -1,0 +1,18 @@
+{
+  "id": "evt_health_unpaid",
+  "type": "checkout.session.completed",
+  "data": {
+    "object": {
+      "id": "cs_health_001",
+      "customer_details": {
+        "email": "member001@example.invalid"
+      },
+      "amount_total": 129900,
+      "currency": "inr",
+      "payment_status": "unpaid",
+      "metadata": {
+        "plan": "standard"
+      }
+    }
+  }
+}

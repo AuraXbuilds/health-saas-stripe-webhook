@@ -1,0 +1,3 @@
+session_id,customer_email,amount_total,currency
+cs_health_001,member001@example.invalid,129900,inr
+cs_health_002,member002@example.invalid,249900,inr

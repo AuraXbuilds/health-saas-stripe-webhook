@@ -1,0 +1,18 @@
+{
+  "id": "evt_health_paid_retry",
+  "type": "checkout.session.completed",
+  "data": {
+    "object": {
+      "id": "cs_health_002",
+      "customer_details": {
+        "email": "member002@example.invalid"
+      },
+      "amount_total": 249900,
+      "currency": "inr",
+      "payment_status": "paid",
+      "metadata": {
+        "plan": "standard"
+      }
+    }
+  }
+}

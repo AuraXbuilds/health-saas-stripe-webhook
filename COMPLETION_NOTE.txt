@@ -1,0 +1,8 @@
+Health SaaS Startup India | Job belGqMWDPnO9YLAp6HXQ
+Fixed compensation: INR 719
+Completed: 2026-12-07T19:40:16+05:30 (Asia/Kolkata)
+Repository: https://github.com/AuraXbuilds/health-saas-stripe-webhook
+Drive submission folder: https://drive.google.com/drive/folders/1uVTIvyTbj38-pRSceMPRZLksCYA9abNc
+All 12 supplied acceptance scenarios passed (14 real local HTTP requests including retries). All 11 focused security tests passed. Genuine timestamps, HTTP bodies and notification evidence are included.
+Implemented raw-body HMAC-SHA256, constant-time signature comparison, 300-second absolute timestamp tolerance, paid/CSV validation, exact four-field mapping, bearer authentication, two-second forwarding timeout, success-only event deduplication and safe errors.
+Public repository and Anyone with the link Viewer folder access requested by the user. Single-process deduplication resets on restart and does not provide durable exactly-once delivery. Synthetic fixtures only: no live payments, Stripe credentials, real personal data or production deployment. No SkillNexa platform submission has been performed.

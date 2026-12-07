@@ -1,0 +1,67 @@
+Health SaaS local HTTP acceptance evidence
+Started/finished timestamps are UTC; sender_epoch is Unix time.
+All requests use the unmodified supplied sign_and_send.py. Secrets are generated in memory.
+Receiver modes and retries are genuine local HTTP. No live Stripe payments.
+
+{"after": 1, "before": 0, "case": "01", "elapsed_seconds": 0.581, "expected_delta": 1, "expected_http": 200, "finished_utc": "2026-12-07T14:07:01.440910+00:00", "fixture": "paid.json", "http": 200, "mode": "normal", "notification_delta": 1, "notifications": [{"amount_total": 129900, "currency": "inr", "customer_email": "member001@example.invalid", "session_id": "cs_health_001"}], "options": [], "pass": true, "response": {"delivered": true}, "sender_epoch": 1796652421, "started_utc": "2026-12-07T14:07:00.859790+00:00"}
+
+{"after": 1, "before": 1, "case": "02", "elapsed_seconds": 0.416, "expected_delta": 0, "expected_http": 200, "finished_utc": "2026-12-07T14:07:01.858372+00:00", "fixture": "paid.json", "http": 200, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"duplicate": true}, "sender_epoch": 1796652421, "started_utc": "2026-12-07T14:07:01.441547+00:00"}
+
+{"after": 1, "before": 1, "case": "03", "elapsed_seconds": 0.41, "expected_delta": 0, "expected_http": 401, "finished_utc": "2026-12-07T14:07:02.269867+00:00", "fixture": "paid.json", "http": 401, "mode": "normal", "notification_delta": 0, "notifications": [], "options": ["--bad-signature"], "pass": true, "response": {"error": "invalid signature or timestamp"}, "sender_epoch": 1796652422, "started_utc": "2026-12-07T14:07:01.859213+00:00"}
+
+{"after": 1, "before": 1, "case": "04", "elapsed_seconds": 0.401, "expected_delta": 0, "expected_http": 401, "finished_utc": "2026-12-07T14:07:02.671664+00:00", "fixture": "paid.json", "http": 401, "mode": "normal", "notification_delta": 0, "notifications": [], "options": ["--offset", "-301"], "pass": true, "response": {"error": "invalid signature or timestamp"}, "sender_epoch": 1796652121, "started_utc": "2026-12-07T14:07:02.270250+00:00"}
+
+{"after": 1, "before": 1, "case": "05", "elapsed_seconds": 0.41, "expected_delta": 0, "expected_http": 401, "finished_utc": "2026-12-07T14:07:03.084147+00:00", "fixture": "paid.json", "http": 401, "mode": "normal", "notification_delta": 0, "notifications": [], "options": ["--unsigned"], "pass": true, "response": {"error": "invalid signature or timestamp"}, "sender_epoch": 1796652422, "started_utc": "2026-12-07T14:07:02.672855+00:00"}
+
+{"after": 1, "before": 1, "case": "06", "elapsed_seconds": 0.37, "expected_delta": 0, "expected_http": 400, "finished_utc": "2026-12-07T14:07:03.455834+00:00", "fixture": "malformed.json", "http": 400, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "malformed JSON"}, "sender_epoch": 1796652423, "started_utc": "2026-12-07T14:07:03.085047+00:00"}
+
+{"after": 1, "before": 1, "case": "07", "elapsed_seconds": 0.316, "expected_delta": 0, "expected_http": 200, "finished_utc": "2026-12-07T14:07:03.772929+00:00", "fixture": "other.json", "http": 200, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"ignored": true}, "sender_epoch": 1796652423, "started_utc": "2026-12-07T14:07:03.456609+00:00"}
+
+{"after": 1, "before": 1, "case": "08", "elapsed_seconds": 0.529, "expected_delta": 0, "expected_http": 422, "finished_utc": "2026-12-07T14:07:04.304807+00:00", "fixture": "unpaid.json", "http": 422, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "invalid payment or transaction"}, "sender_epoch": 1796652424, "started_utc": "2026-12-07T14:07:03.773600+00:00"}
+
+{"after": 1, "before": 1, "case": "09", "elapsed_seconds": 0.327, "expected_delta": 0, "expected_http": 422, "finished_utc": "2026-12-07T14:07:04.633158+00:00", "fixture": "mismatch.json", "http": 422, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "invalid payment or transaction"}, "sender_epoch": 1796652424, "started_utc": "2026-12-07T14:07:04.305651+00:00"}
+
+{"after": 1, "before": 1, "case": "10", "elapsed_seconds": 0.322, "expected_delta": 0, "expected_http": 422, "finished_utc": "2026-12-07T14:07:04.956148+00:00", "fixture": "missing.json", "http": 422, "mode": "normal", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "invalid payment or transaction"}, "sender_epoch": 1796652424, "started_utc": "2026-12-07T14:07:04.633772+00:00"}
+
+{"after": 1, "before": 1, "case": "11a", "elapsed_seconds": 0.549, "expected_delta": 0, "expected_http": 502, "finished_utc": "2026-12-07T14:07:05.952454+00:00", "fixture": "paid_retry.json", "http": 502, "mode": "fail", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "receiver failure"}, "sender_epoch": 1796652425, "started_utc": "2026-12-07T14:07:05.402325+00:00"}
+
+{"after": 2, "before": 1, "case": "11b", "elapsed_seconds": 0.5, "expected_delta": 1, "expected_http": 200, "finished_utc": "2026-12-07T14:07:06.891434+00:00", "fixture": "paid_retry.json", "http": 200, "mode": "normal", "notification_delta": 1, "notifications": [{"amount_total": 249900, "currency": "inr", "customer_email": "member002@example.invalid", "session_id": "cs_health_002"}], "options": [], "pass": true, "response": {"delivered": true}, "sender_epoch": 1796652426, "started_utc": "2026-12-07T14:07:06.390397+00:00"}
+
+{"after": 0, "before": 0, "case": "12a", "elapsed_seconds": 2.375, "expected_delta": 0, "expected_http": 504, "finished_utc": "2026-12-07T14:07:10.161471+00:00", "fixture": "paid_retry.json", "http": 504, "mode": "slow", "notification_delta": 0, "notifications": [], "options": [], "pass": true, "response": {"error": "receiver timeout"}, "sender_epoch": 1796652427, "started_utc": "2026-12-07T14:07:07.786083+00:00"}
+
+{"after": 1, "before": 0, "case": "12b", "elapsed_seconds": 0.488, "expected_delta": 1, "expected_http": 200, "finished_utc": "2026-12-07T14:07:15.291129+00:00", "fixture": "paid_retry.json", "http": 200, "mode": "normal", "notification_delta": 1, "notifications": [{"amount_total": 249900, "currency": "inr", "customer_email": "member002@example.invalid", "session_id": "cs_health_002"}], "options": [], "pass": true, "response": {"delivered": true}, "sender_epoch": 1796652434, "started_utc": "2026-12-07T14:07:14.803043+00:00"}
+
+Receiver evidence saved before state reset:
+[
+  {
+    "segment": "01-11",
+    "notifications": [
+      {
+        "session_id": "cs_health_001",
+        "customer_email": "member001@example.invalid",
+        "amount_total": 129900,
+        "currency": "inr"
+      },
+      {
+        "session_id": "cs_health_002",
+        "customer_email": "member002@example.invalid",
+        "amount_total": 249900,
+        "currency": "inr"
+      }
+    ]
+  },
+  {
+    "segment": "12 reset state",
+    "notifications": [
+      {
+        "session_id": "cs_health_002",
+        "customer_email": "member002@example.invalid",
+        "amount_total": 249900,
+        "currency": "inr"
+      }
+    ]
+  }
+]
+Sanitized sample notification (synthetic example.invalid fixture):
+{"session_id": "cs_health_001", "customer_email": "member001@example.invalid", "amount_total": 129900, "currency": "inr"}
+All 12 scenarios passed: True
